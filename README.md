@@ -22,15 +22,19 @@ Fixtora is a tournament manager written in plain Java, without frameworks or ext
 - Change between football rules (3-1-0) and basketball rules (2-0, no draws).
 - Load 4 demo teams for a quick start.
 
+There are two ways to use it: a **console menu** and a **website**. Both use the same Java classes.
+
 ## How to run in Eclipse
 
 1. Open Eclipse and choose **File > Import... > General > Existing Projects into Workspace**.
 2. In **Select root directory**, choose the `fixtora` folder (the one with the `.project` file).
 3. Click **Finish**.
 4. Open `src/app/Main.java`, right-click it and choose **Run As > Java Application**.
-5. Click into the **Console** view and choose 1 (console mode).
+5. Click into the **Console** view and choose 1 (console mode) or 2 (web mode).
 
-To skip the first question, open **Run > Run Configurations... > Arguments** and write `--console` in **Program arguments**.
+For web mode, open http://localhost:8080 in a browser. Stop the server with the red button in the Console view.
+
+To skip the first question, open **Run > Run Configurations... > Arguments** and write `--console` or `--web` in **Program arguments**.
 
 If Eclipse shows an error about the JRE or "JavaSE-17", open **Window > Preferences > Java > Installed JREs** and add a JDK 17 or newer.
 
@@ -56,6 +60,10 @@ java -cp bin app.Main
 |---|---|
 | `java -cp bin app.Main` | a small menu that asks for the mode |
 | `java -cp bin app.Main --console` | console mode |
+| `java -cp bin app.Main --web` | web mode on http://localhost:8080 |
+
+Web mode must be started from the `fixtora` folder, because it reads the website from `public`.
+If port 8080 is busy, set the `PORT` environment variable to another number.
 
 ## A quick demo in the console
 
@@ -70,8 +78,37 @@ java -cp bin app.Main
 | `exceptions` | three custom checked exceptions |
 | `service` | `Tournament` (the main class) and its helpers |
 | `app` | `Main` and the console menu |
+| `web` | the web server and the JSON API |
 
-`Tournament` is the only class that changes anything. The menu only asks questions and shows answers.
+`Tournament` is the only class that changes anything. The menu and the web server only ask it to do something and show the answer.
+
+## The website
+
+The server uses `com.sun.net.httpserver.HttpServer`, which is part of the JDK. The `web` package is the only Java code that goes beyond the syllabus. Every address has its own handler class, and all of them extend `ApiHandler`.
+
+| Address | Fields | What it does |
+|---|---|---|
+| `GET /api/state` | | sends the whole tournament |
+| `POST /api/teams/add` | `name` | adds a team |
+| `POST /api/teams/remove` | `name` | removes a team |
+| `POST /api/demo` | | loads 4 demo teams |
+| `POST /api/fixtures` | | creates the fixtures |
+| `POST /api/result` | `match`, `home`, `away`, optional `homePens`, `awayPens` | saves a result |
+| `POST /api/rule` | `rule` = `football` or `basketball` | changes the scoring rule |
+| `POST /api/knockout` | | starts the semi-finals |
+| `POST /api/reset` | | deletes everything |
+
+Every answer contains the new state. If Java throws an exception, the answer is `{"error": "..."}` with the message of the exception, and the website shows it.
+
+The website is written with React, TypeScript and Tailwind in `frontend`. The finished build is in `public` and is part of the project, so **running Fixtora needs only Java**. Node.js is needed only to change the website:
+
+```
+cd frontend
+npm install
+npm run build
+```
+
+For development, start the Java server and then run `npm run dev`.
 
 ## Syllabus topic -> where it is in the code
 
