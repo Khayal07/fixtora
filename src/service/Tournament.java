@@ -71,6 +71,8 @@ public class Tournament {
         for (String name : DEMO_TEAMS) {
             teams.add(new Team(name));
         }
+        // reset made a head-to-head table for 0 teams, now we need one for 4.
+        clearFixtures();
     }
 
     /** Back to an empty tournament with the football rule. */
