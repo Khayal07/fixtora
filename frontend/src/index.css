@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/big-shoulders/wght.css';
+
+@theme {
+  --color-night: #060a14;
+  --color-stand: #0d1425;
+  --color-stand-up: #141d35;
+  --color-rail: #1e2a4a;
+  --color-chalk: #edf2ff;
+  --color-haze: #93a1c6;
+  --color-flood: #ffc83d;
+  --color-win: #17a673;
+  --color-draw: #64739c;
+  --color-loss: #d23c5f;
+
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --font-display: 'Big Shoulders Variable', 'Arial Narrow', sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-night);
+    color: var(--color-chalk);
+    color-scheme: dark;
+    font-stretch: 96%;
+    letter-spacing: 0.01em;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-flood);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+}
+
+/* Two floodlights in the top corners. They get brighter when there is a champion. */
+.floodlights {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.75;
+  transition: opacity 1.2s ease;
+  background:
+    radial-gradient(34rem 20rem at 0% -2%, rgb(96 142 255 / 0.34), transparent 75%),
+    radial-gradient(34rem 20rem at 100% -2%, rgb(96 142 255 / 0.34), transparent 75%),
+    conic-gradient(from 100deg at 0% -6%, transparent, rgb(96 142 255 / 0.2) 22deg, transparent 46deg),
+    conic-gradient(from 214deg at 100% -6%, transparent, rgb(96 142 255 / 0.2) 24deg, transparent 46deg);
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.floodlights[data-bright='true'] {
+  opacity: 1;
+}
+
+.diagonal-none {
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 5px,
+    rgb(147 161 198 / 0.12) 5px 6px
+  );
+}
+
+dialog {
+  max-width: none;
+  max-height: none;
+}
+
+dialog::backdrop {
+  background: rgb(3 5 11 / 0.78);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
