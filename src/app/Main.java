@@ -2,6 +2,8 @@ package app;
 
 import java.util.NoSuchElementException;
 
+import web.ApiServer;
+
 /**
  * Starts the program.
  * "--console" or "--web" chooses the mode directly, without an argument we ask the user.
@@ -55,6 +57,7 @@ public class Main {
     }
 
     private static void startWeb() {
-        System.out.println("Web mode is not available yet.");
+        ApiServer server = new ApiServer();
+        server.start();
     }
 }
